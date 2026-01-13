@@ -1,4 +1,4 @@
-import React, { Component } from "react";
+import { Component } from "react";
 import Menu from "./components/Menu";
 import ProductList from "./components/ProductList";
 import UserList from "./components/UserList";
