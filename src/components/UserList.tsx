@@ -1,4 +1,3 @@
-import { Component, ChangeEvent } from "react";
 import axios from "axios";
 import { User } from "../models/User";
 import {
@@ -11,9 +10,8 @@ import {
   TableCell,
   Button,
   Typography,
-  withStyles,
-} from "@material-ui/core";
-import { CSSProperties } from "react";
+} from "@mui/material";
+import { Component, ChangeEvent } from "react";
 
 interface State {
   users: User[];
@@ -21,26 +19,7 @@ interface State {
   currentPage: number;
 }
 
-const styles: any = {
-  searchBox: {
-    marginBottom: 20,
-    width: "100%",
-  },
-  tableWrapper: {
-    overflowX: "auto",
-    marginBottom: 20,
-  },
-  pagination: {
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "center",
-    gap: 10,
-    marginTop: 20,
-  },
-};
-
-
-class UserList extends Component<any, State> {
+class UserList extends Component<{}, State> {
   itemsPerPage = 5;
 
   state: State = {
@@ -80,7 +59,6 @@ class UserList extends Component<any, State> {
 
   render() {
     const { currentPage, search } = this.state;
-    const { classes } = this.props;
     const filteredUsers = this.getFilteredUsers();
 
     const startIndex = (currentPage - 1) * this.itemsPerPage;
@@ -94,13 +72,13 @@ class UserList extends Component<any, State> {
     return (
       <div>
         <TextField
-          className={classes.searchBox}
+          sx={{ mb: 2, width: "100%" }}
           label="Search user..."
           value={search}
           onChange={this.handleSearch}
         />
 
-        <Paper className={classes.tableWrapper}>
+        <Paper sx={{ overflowX: "auto", mb: 2 }}>
           <Table>
             <TableHead>
               <TableRow>
@@ -123,23 +101,29 @@ class UserList extends Component<any, State> {
           </Table>
         </Paper>
 
-        <div className={classes.pagination}>
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            gap: 16,
+            marginTop: 20,
+          }}
+        >
           <Button
             variant="contained"
-            color="primary"
             disabled={currentPage === 1}
             onClick={() => this.setState({ currentPage: currentPage - 1 })}
           >
             Prev
           </Button>
 
-          <Typography variant="body1">
+          <Typography>
             Page {currentPage} of {totalPages}
           </Typography>
 
           <Button
             variant="contained"
-            color="primary"
             disabled={currentPage === totalPages}
             onClick={() => this.setState({ currentPage: currentPage + 1 })}
           >
@@ -151,7 +135,7 @@ class UserList extends Component<any, State> {
   }
 }
 
- export default withStyles(styles)(UserList);
+export default UserList;
 
 // import React, { Component, ChangeEvent } from "react";
 // import axios from "axios";

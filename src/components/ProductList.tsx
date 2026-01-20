@@ -1,7 +1,5 @@
-import { Component, ChangeEvent } from "react";
 import axios from "axios";
 import { Product } from "../models/Product";
-
 import {
   TextField,
   Paper,
@@ -12,8 +10,8 @@ import {
   TableCell,
   Button,
   Typography,
-  withStyles,
-} from "@material-ui/core";
+} from "@mui/material";
+import { Component, ChangeEvent } from "react";
 
 interface State {
   products: Product[];
@@ -21,25 +19,7 @@ interface State {
   currentPage: number;
 }
 
-const styles: any = {
-  searchBox: {
-    marginBottom: 20,
-    width: "100%",
-  },
-  tableWrapper: {
-    overflowX: "auto",
-    marginBottom: 20,
-  },
-  pagination: {
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "center",
-    marginTop: 20,
-  },
-};
-
-
-class ProductList extends Component<any, State> {
+class ProductList extends Component<{}, State> {
   itemsPerPage = 5;
 
   state: State = {
@@ -67,7 +47,6 @@ class ProductList extends Component<any, State> {
 
   render() {
     const { currentPage, search } = this.state;
-    const { classes } = this.props;
     const filteredProducts = this.getFilteredProducts();
 
     const startIndex = (currentPage - 1) * this.itemsPerPage;
@@ -81,12 +60,13 @@ class ProductList extends Component<any, State> {
     return (
       <div>
         <TextField
-        className={classes.searchBox}
-        label="Search product..."
-        value={search}
-        onChange={this.handleSearch}
+          sx={{ mb: 2, width: "100%" }}
+          label="Search product..."
+          value={search}
+          onChange={this.handleSearch}
         />
-        <Paper className={classes.tableWrapper}>
+
+        <Paper sx={{ overflowX: "auto", mb: 2 }}>
           <Table>
             <TableHead>
               <TableRow>
@@ -107,23 +87,29 @@ class ProductList extends Component<any, State> {
           </Table>
         </Paper>
 
-        <div className={classes.pagination}>
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            gap: 16,
+            marginTop: 20,
+          }}
+        >
           <Button
             variant="contained"
-            color="primary"
             disabled={currentPage === 1}
             onClick={() => this.setState({ currentPage: currentPage - 1 })}
           >
             Prev
           </Button>
 
-          <Typography variant="body1">
+          <Typography>
             Page {currentPage} of {totalPages}
           </Typography>
 
           <Button
             variant="contained"
-            color="primary"
             disabled={currentPage === totalPages}
             onClick={() => this.setState({ currentPage: currentPage + 1 })}
           >
@@ -135,7 +121,8 @@ class ProductList extends Component<any, State> {
   }
 }
 
-export default withStyles(styles)(ProductList);
+export default ProductList;
+
 
 
 // import React, { Component, ChangeEvent } from "react";

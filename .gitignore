@@ -4,6 +4,8 @@
 /node_modules
 /.pnp
 .pnp.js
+npm-cache/
+.npm-cache/
 
 # testing
 /coverage

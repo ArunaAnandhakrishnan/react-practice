@@ -2,41 +2,39 @@ import { Component } from "react";
 import Menu from "./components/Menu";
 import ProductList from "./components/ProductList";
 import UserList from "./components/UserList";
-import { Toolbar } from "@material-ui/core";
+import { MenuType } from "./models/MenuType";
 
 interface State {
-  activeMenu: "products" | "users";
+  activeMenu: MenuType;
 }
 
 class App extends Component<{}, State> {
-  state: State = { activeMenu: "products" };
+  state: State = {
+    activeMenu: "products",
+  };
 
-  handleMenuChange = (menu: "products" | "users") => {
+  handleMenuChange = (menu: MenuType) => {
     this.setState({ activeMenu: menu });
   };
 
-  renderContent() {
-    return this.state.activeMenu === "products" ? <ProductList /> : <UserList />;
-  }
-
   render() {
-    return (
-      <div style={{ display: "flex" }}>
-        {/* Sidebar Drawer */}
-        <Menu active={this.state.activeMenu} onChange={this.handleMenuChange} />
+    const { activeMenu } = this.state;
 
-        {/* Main content */}
-        <div style={{ flexGrow: 1, padding: 24 }}>
-          <Toolbar /> {/* pushes content below the Drawer header */}
-          <h1>{this.state.activeMenu === "products" ? "Products" : "Users"}</h1>
-          {this.renderContent()}
-        </div>
-      </div>
+    return (
+      <>
+        <Menu
+          activeMenu={activeMenu}
+          onMenuChange={this.handleMenuChange}
+        />
+
+        {activeMenu === "products" && <ProductList />}
+        {activeMenu === "users" && <UserList />}
+      </>
     );
   }
 }
 
- export default App;
+export default App;
 
 
 // import React, { Component } from "react";

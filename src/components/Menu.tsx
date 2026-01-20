@@ -1,104 +1,34 @@
-import * as React from "react";
-import {
-  Drawer,
-  List,
-  ListItem,
-  ListItemIcon,
-  ListItemText,
-  Typography,
-  Toolbar,
-  withStyles,
-} from "@material-ui/core";
-import InboxIcon from "@material-ui/icons/Inbox";
-import PersonIcon from "@material-ui/icons/Person";
+import { Component } from "react";
+import { Button, Stack } from "@mui/material";
+import { MenuType } from "../models/MenuType";
 
-interface Props {
-  active: "products" | "users";
-  onChange: (menu: "products" | "users") => void;
-  classes: any;
+export interface MenuProps {
+  activeMenu: MenuType;
+  onMenuChange: (menu: MenuType) => void;
 }
 
-const drawerWidth = 240;
+class Menu extends Component<MenuProps> {
+  render() {
+    const { activeMenu, onMenuChange } = this.props;
 
-const styles = {
-  activeItem: {
-    backgroundColor: "#f0f0f0", // highlight color
-  },
-};
-
-const Menu: React.FC<Props> = ({ active, onChange, classes }) => {
-  return (
-    <Drawer
-      variant="permanent"
-      anchor="left"
-      style={{ width: drawerWidth }}
-      PaperProps={{ style: { width: drawerWidth } }}
-    >
-      <Toolbar>
-        <Typography variant="title">Department Store</Typography>
-      </Toolbar>
-
-      <List>
-        <ListItem
-          button
-          onClick={() => onChange("products")}
-          className={active === "products" ? classes.activeItem : ""}
+    return (
+      <Stack direction="row" spacing={2} sx={{ mb: 3 }}>
+        <Button
+          variant={activeMenu === "products" ? "contained" : "outlined"}
+          onClick={() => onMenuChange("products")}
         >
-          <ListItemIcon>
-            <InboxIcon />
-          </ListItemIcon>
-          <ListItemText primary="Products" />
-        </ListItem>
+          Products
+        </Button>
 
-        <ListItem
-          button
-          onClick={() => onChange("users")}
-          className={active === "users" ? classes.activeItem : ""}
+        <Button
+          variant={activeMenu === "users" ? "contained" : "outlined"}
+          onClick={() => onMenuChange("users")}
         >
-          <ListItemIcon>
-            <PersonIcon />
-          </ListItemIcon>
-          <ListItemText primary="Users" />
-        </ListItem>
-      </List>
-    </Drawer>
-  );
-};
+          Users
+        </Button>
+      </Stack>
+    );
+  }
+}
 
- export default withStyles(styles)(Menu);
-
-
-// import React, { Component } from "react";
-
-// interface Props {
-//   active: "products" | "users";
-//   onChange: (menu: "products" | "users") => void;
-// }
-
-// class Menu extends Component<Props> {
-//   render() {
-//     const { active, onChange } = this.props;
-
-//     return (
-//       <aside className="sidebar">
-//         <h2 className="logo">Department Store</h2>
-
-//         <button
-//           className={active === "products" ? "active" : ""}
-//           onClick={() => onChange("products")}
-//         >
-//           📦 Products
-//         </button>
-
-//         <button
-//           className={active === "users" ? "active" : ""}
-//           onClick={() => onChange("users")}
-//         >
-//           👤 Users
-//         </button>
-//       </aside>
-//     );
-//   }
-// }
-
-// export default Menu;
+export default Menu;

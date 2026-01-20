@@ -2,28 +2,36 @@
   "name": "product-app",
   "version": "0.1.0",
   "private": true,
+  "scripts": {
+    "dev": "vite",
+    "start": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "lint": "eslint ./src --ext .ts,.tsx"
+  },
   "dependencies": {
-    "@material-ui/core": "^5.15.1",
-    "@material-ui/icons": "^5.15.1",
+    "@emotion/react": "^11.14.0",
+    "@emotion/styled": "^11.14.1",
+    "@mui/icons-material": "^5.15.1",
+    "@mui/material": "^5.18.0",
     "axios": "^1.6.0",
-    "react": "^17.0.2",
-    "react-dom": "^17.0.2",
-    "react-scripts": "^4.0.3",
+    "react": "^19.2.3",
+    "react-dom": "^19.2.3",
     "web-vitals": "^2.1.4"
   },
   "devDependencies": {
-  "@types/jest": "^27.5.2",
-  "@types/minimatch": "^6.0.0",
-  "@types/react": "^17.0.2",
-  "@types/react-dom": "^17.0.2",
-  "minimatch": "^10.1.1",
-  "typescript": "4.9.5"
-  },
-  "scripts": {
-    "start": "react-scripts start",
-    "build": "react-scripts build",
-    "test": "react-scripts test",
-    "eject": "react-scripts eject"
+    "@eslint/js": "^9.39.2",
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.1",
+    "@testing-library/user-event": "^14.6.1",
+    "@types/jest": "^27.5.2",
+    "@types/react": "^19.2.8",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^4.5.0",
+    "eslint": "^8.57.1",
+    "eslint-plugin-react": "^7.37.5",
+    "typescript": "^5.9.2",
+    "vite": "^5.0.0"
   },
   "browserslist": {
     "production": [
